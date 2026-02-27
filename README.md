@@ -2,12 +2,20 @@
 
 A game of simultaneous, predetermined moves.
 
-## Local CLI demo
+## Setup (uv)
 
-To test the game locally, run:
+From the repository root:
 
 ```bash
-python play_cli.py
+uv sync --dev
+```
+
+## Local CLI demo
+
+Run:
+
+```bash
+uv run play_cli.py
 ```
 
 Options:
@@ -16,3 +24,11 @@ Options:
 
 Move format is `{from}{troops}{to}` such as `a3b`.
 Each round: both players enter 3 moves first, then the 3 move pairs resolve one-by-one.
+
+## Tests
+
+Run tests with coverage (configured via `pyproject.toml`):
+
+```bash
+uv run pytest
+```

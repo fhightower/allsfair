@@ -8,5 +8,18 @@ version = "0.1.0"
 description = "Allsfair game engine"
 requires-python = ">=3.11"
 
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-v --cov=. --cov-report term-missing --cov-fail-under 100 --cov-config=pyproject.toml"
+python_files = "tests/test_*.py"
+
+[tool.coverage.run]
+omit = ["tests/*", "conftest.py", "play_cli.py"]
+
 [tool.setuptools]
 packages = ["allsfair"]
