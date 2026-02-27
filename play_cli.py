@@ -79,7 +79,7 @@ def resolve_round(board: Board, p1_moves: list[Move], p2_moves: list[Move]) -> b
     return False
 
 
-def run_game(max_rounds: int, hide_moves: bool) -> None:
+def run_game(hide_moves: bool) -> None:
     board = Board()
 
     print("Allsfair Local Demo CLI")
@@ -87,7 +87,8 @@ def run_game(max_rounds: int, hide_moves: bool) -> None:
     print("\nInitial board:")
     print(render_board(board))
 
-    for round_num in range(1, max_rounds + 1):
+    round_num = 1
+    while True:
         print(f"\n{'=' * 8} Round {round_num} {'=' * 8}")
 
         p1_moves = collect_move_trio(player=1, hidden_input=hide_moves)
@@ -98,19 +99,12 @@ def run_game(max_rounds: int, hide_moves: bool) -> None:
 
         if resolve_round(board, p1_moves, p2_moves):
             return
-
-    print(f"\nReached max rounds ({max_rounds}) without a winner.")
+        round_num += 1
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Play a local 2-player Allsfair demo game"
-    )
-    parser.add_argument(
-        "--max-rounds",
-        type=int,
-        default=100,
-        help="Maximum number of rounds before stopping (default: 100)",
     )
     parser.add_argument(
         "--show-input",
@@ -122,9 +116,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    if args.max_rounds < 1:
-        raise ValueError("--max-rounds must be at least 1")
-    run_game(max_rounds=args.max_rounds, hide_moves=not args.show_input)
+    run_game(hide_moves=not args.show_input)
 
 
 if __name__ == "__main__":
