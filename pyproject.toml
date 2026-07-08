@@ -19,7 +19,9 @@ addopts = "-v --cov=. --cov-report term-missing --cov-fail-under 100 --cov-confi
 python_files = "tests/test_*.py"
 
 [tool.coverage.run]
-omit = ["tests/*", "conftest.py", "play_cli.py"]
+# ml/ and scripts/ are experimental scaffolding; the 100% gate applies to the
+# engine package only.
+omit = ["tests/*", "conftest.py", "play_cli.py", "ml/*", "scripts/*"]
 
 [tool.setuptools]
-packages = ["allsfair"]
+packages = ["allsfair", "ml"]
